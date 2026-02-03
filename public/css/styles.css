@@ -1,0 +1,380 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-sidebar: #ffffff;
+    --bg-app: #f3f4f6;
+    --text-main: #1f2937;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --danger-color: #ef4444;
+    --danger-bg: #fee2e2;
+    --success-color: #059669;
+    --success-bg: #d1fae5;
+    --warning-color: #d97706;
+    --warning-bg: #fef3c7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* =========================================
+   2. LAYOUT PRINCIPAL (APP SHELL)
+   ========================================= */
+#app {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    width: 100vw;
+    height: 100vh;
+}
+
+#nav {
+    background-color: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    z-index: 10;
+}
+
+#container {
+    padding: 32px 40px;
+    overflow-y: auto;
+    background-color: var(--bg-app);
+    width: 100%;
+    position: relative;
+}
+
+/* Scrollbar Personalizado */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    #app {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+    }
+
+    #nav {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        overflow-x: auto;
+        gap: 12px;
+        flex-shrink: 0;
+    }
+
+    #container { padding: 16px; }
+}
+
+/* =========================================
+   3. COMPONENTES: BOTONES DE NAVEGACIÓN
+   ========================================= */
+.custom-button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: 600;
+    user-select: none;
+}
+
+.custom-button img {
+    width: 24px;
+    height: 24px;
+    margin-right: 16px;
+    /* Filtro para color gris por defecto */
+    filter: invert(46%) sepia(8%) saturate(632%) hue-rotate(182deg) brightness(93%) contrast(88%); 
+    transition: filter var(--transition-fast);
+}
+
+.custom-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(37, 99, 235, 0.3);
+    color: var(--primary-color);
+}
+
+.custom-button:hover img {
+    /* Filtro para color azul (primary) */
+    filter: invert(32%) sepia(80%) saturate(2335%) hue-rotate(213deg) brightness(101%) contrast(92%);
+}
+
+@media (max-width: 768px) {
+    .custom-button {
+        margin-bottom: 0;
+        padding: 12px;
+        min-width: fit-content;
+    }
+    .custom-button span { display: none; } /* Opcional: ocultar texto en móvil */
+    .custom-button img { margin-right: 0; }
+}
+
+/* =========================================
+   4. COMPONENTES: VISTAS (Headers y Listas)
+   ========================================= */
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.view-header h2 {
+    font-size: 1.75rem;
+    color: #111827;
+    font-weight: 700;
+}
+
+.lista-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 40px;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   5. COMPONENTES: ITEM CONTACTO (Card)
+   ========================================= */
+.item-contacto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #fff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    cursor: pointer;
+}
+
+.item-contacto:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.contact-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e0e7ff;
+}
+
+.contact-text h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.contact-text p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.btn-icon:hover { background-color: var(--danger-bg); }
+.btn-icon img { width: 20px; height: 20px; }
+
+/* =========================================
+   6. COMPONENTES: ITEM TAREA (ToDo)
+   ========================================= */
+.item-tarea {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    background: #fff;
+    border-radius: var(--radius-md);
+    border-left: 5px solid var(--primary-color);
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.item-tarea.completed {
+    opacity: 0.6;
+    border-left-color: #9ca3af;
+    background-color: #f9fafb;
+}
+
+.item-tarea.completed h4 { text-decoration: line-through; }
+
+.task-content { flex-grow: 1; }
+
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.task-header h4 { font-size: 1.1rem; font-weight: 600; }
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge.alta { background: var(--danger-bg); color: var(--danger-color); }
+.badge.media { background: var(--warning-bg); color: var(--warning-color); }
+.badge.baja { background: var(--success-bg); color: var(--success-color); }
+
+/* =========================================
+   7. FORMULARIOS (Contacto y Tarea)
+   ========================================= */
+.form-card {
+    background: #fff;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    max-width: 500px;
+    margin: 0 auto;
+    border: 1px solid var(--border-color);
+}
+
+.form-card h3 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+.input-group { margin-bottom: 20px; }
+
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background-color: #f9fafb;
+}
+
+.input-group input:focus, 
+.input-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+/* =========================================
+   8. PERFIL & DETALLE
+   ========================================= */
+.detail-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    max-width: 450px;
+    margin: 20px auto;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.detail-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #eff6ff;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-avatar img { width: 50px; height: 50px; }
+
+.detail-info h2 { margin-bottom: 8px; font-size: 1.5rem; }
+.detail-info p { color: var(--text-secondary); margin-bottom: 24px; }
+
+.btn-secondary {
+    background-color: #f3f4f6;
+    color: var(--text-main);
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-secondary:hover { background-color: #e5e7eb; }
